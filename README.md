@@ -1,68 +1,24 @@
-# NNN-CVE
+# NNN_CVE — Automated Pentest & CVE Classification Pipeline
 
-NNN-CVE is an automated web vulnerability scanning tool developed in Python.  
-It combines multiple security scanners to identify vulnerabilities in web applications and generates structured security reports.
-
----
+ML-driven vulnerability analysis and pentest report generator combining **Nmap**, **Nikto**, and **Nessus** scan parsers with NLP-based CVE/CWE enrichment and multi-format report exports.
 
 ## Features
+- **Scanner Parsers:** Normalizes outputs from Nmap, Nikto, and Nessus (`pentest_report_generator/parsers/`).
+- **CVE Enrichment & NLP Mapping:** Maps scan findings to CVEs (`cve_enrichment.py`, `cve_nlp_mapper.py`, cached in `cve_cache/cve_database.pkl`).
+- **Multi-Format Exports:** Generates **PDF**, **HTML**, **CSV**, **XML**, and **JSON** reports (`pentest_report_generator/reports/pdf_generator.py`, `export_formats.py`).
 
-- Automated web vulnerability scanning
-- Integration with multiple security tools
-- Generates vulnerability assessment reports
-- Modern and user-friendly UI
-- Modular and extensible Python codebase
-- Suitable for learning and authorized security testing
-
----
-
-## Tools Used
-
-- Python
-- Nmap
-- Nikto
-- Nessus
-
----
-
-## Installation
-
-1. Clone the repository
-
-2. Install required Python packages
- - pip install -r requirements.txt
-    
-3. Ensure the following tools are installed and configured
-- Nmap
-- Nikto
-- Nessus
-
----
+## Project Structure
+```text
+app.py
+pentest_report_generator/
+├── data/       # cve_data.json
+├── parsers/    # nmap_parser.py, nikto_parser.py, nessus_parser.py
+├── reports/    # pdf_generator.py
+├── scanners/   # scanner_automation.py
+└── utils/      # cve_enrichment.py, cve_nlp_mapper.py, normalizer.py, export_formats.py
+```
 
 ## Usage
-
-Run the scanner with a target URL or IP address
-
----
-
-## Output
-
-- Generates security reports in structured formats such as HTML or JSON
-- Reports include discovered vulnerabilities and scanner-specific findings
-
----
-
-## Disclaimer
-
-This tool is intended only for educational purposes and authorized security testing.  
-Do not scan any system without proper permission.  
-The developer is not responsible for misuse of this tool.
-
----
-
-## Author
-
-Arindam Singh  
-Rudar Verma
-
----
+```bash
+python app.py
+```
